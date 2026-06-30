@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Base - BizLink CRM palette */
+  --bg-app: #f4f4f4;        /* paper background */
+  --bg-secondary: #f4f4f4;
+  --bg-sidebar: #ffffff;    /* pure white sidebar with thin border */
+  --bg-card: #ffffff;       /* white data cards */
+  --bg-cream: #f6f7ed;      /* hero stats cream background */
+  --bg-hover: #f9f9f9;
+  --bg-selected: #e5e5e5;
+
+  /* Borders */
+  --border-default: #e5e5e5;
+  --border-light: #f0f0f0;
+
+  /* Text */
+  --text-primary: #1f1f1f;    /* ink text */
+  --text-secondary: #6b7280;  /* text-gray-500 */
+  --text-muted: #9ca3af;      /* text-gray-400 */
+  --text-white: #ffffff;
+
+  /* Primary Button / Highlight Fills */
+  --accent: #1f1f1f;          /* ink primary buttons */
+  --accent-hover: #0a0a0a;
+  --accent-light: #f6f7ed;    /* cream highlight background */
+
+  /* Priority status badges */
+  --priority-high: #ef4444;
+  --priority-medium: #f59e0b;
+  --priority-low: #10b981;
+
+  --status-done: #e6f4ea;
+  --status-done-text: #137333;
+  --status-review: #ebf8ff;
+  --status-review-text: #2b6cb0;
+  --status-progress: #1f1f1f;
+  --status-todo: #6b7280;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-modal: 0 20px 60px rgba(0,0,0,0.12);
+  --shadow-dropdown: 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-panel: -2px 0 12px rgba(0,0,0,0.03);
+}
+
+.dark {
+  /* Base - dark mode inverted BizLink CRM */
+  --bg-app: #262626;         /* dark paper background */
+  --bg-secondary: #262626;
+  --bg-sidebar: #1f1f1f;     /* dark white sidebar */
+  --bg-card: #1f1f1f;        /* dark white data cards */
+  --bg-cream: #2a2b22;       /* dark olive/cream stats background */
+  --bg-hover: #2d2d2d;
+  --bg-selected: #363636;
+
+  /* Borders */
+  --border-default: #363636;
+  --border-light: #2d2d2d;
+
+  /* Text */
+  --text-primary: #f6f7ed;    /* cream text */
+  --text-secondary: #9ca3af;  /* gray-400 */
+  --text-muted: #6b7280;      /* gray-500 */
+  --text-white: #ffffff;
+
+  /* Primary Button / Highlight Fills */
+  --accent: #ffffff;
+  --accent-hover: #f6f7ed;
+  --accent-light: #2a2b22;
+
+  /* Priorities */
+  --priority-high: #ef4444;
+  --priority-medium: #f59e0b;
+  --priority-low: #10b981;
+
+  --status-done: #1c3322;
+  --status-done-text: #10b981;
+  --status-review: #1e2d3b;
+  --status-review-text: #63b3ed;
+  --status-progress: #ffffff;
+  --status-todo: #9ca3af;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.2s ease-out;
+}
+
+@layer base {
+  body {
+    @apply bg-app text-text-primary font-sans antialiased overflow-x-hidden;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    margin: 0;
+  }
+}
+
+/* Custom Scrollbar (Light Notion Style) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Shimmer Animation for Skeleton Loaders */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #F3F4F6 25%, #E5E7EB 50%, #F3F4F6 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Route Page Transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Calendar Redesign Override for Light Theme */
+.rbc-calendar {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-main) !important;
+  border: 1px solid var(--border-default) !important;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.rbc-header {
+  color: var(--text-secondary) !important;
+  border-bottom: 2px solid var(--border-light) !important;
+  font-weight: 600;
+  padding: 12px 0 !important;
+}
+
+.rbc-month-view, .rbc-time-view {
+  border: 1px solid var(--border-default) !important;
+  background-color: var(--bg-main) !important;
+}
+
+.rbc-day-bg + .rbc-day-bg, .rbc-month-row + .rbc-month-row {
+  border-left: 1px solid var(--border-default) !important;
+  border-top: 1px solid var(--border-default) !important;
+}
+
+.rbc-today {
+  background-color: var(--brand-light) !important;
+}
+
+.rbc-off-range-bg {
+  background: var(--bg-secondary) !important;
+}
+
+.rbc-event {
+  border: none !important;
+  border-radius: 6px !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  padding: 3px 6px !important;
+}
+
+.rbc-toolbar button {
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-default) !important;
+  background-color: var(--bg-main) !important;
+  border-radius: 6px !important;
+  font-size: 0.8rem !important;
+  padding: 5px 12px !important;
+}
+
+.rbc-toolbar button:hover, .rbc-toolbar button:active, .rbc-toolbar button.rbc-active {
+  background-color: var(--brand-light) !important;
+  color: var(--brand) !important;
+  border-color: var(--brand) !important;
+}

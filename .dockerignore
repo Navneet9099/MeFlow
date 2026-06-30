@@ -1,0 +1,11 @@
+node_modules
+client/node_modules
+client/dist
+server/node_modules
+.env
+client/.env
+server/.env
+.git
+.gitignore
+.dockerignore
+README.md
