@@ -1,0 +1,29 @@
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: flowmate:latest
+    container_name: flowmate_app
+    restart: unless-stopped
+
+    # Load all backend secrets from server/.env
+    # Create this file from server/.env.example before running.
+    env_file:
+      - server/.env
+
+    # Override / add environment variables here
+    environment:
+      - NODE_ENV=production
+      - PORT=8080
+
+    ports:
+      - "8080:8080"
+
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s

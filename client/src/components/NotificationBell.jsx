@@ -65,26 +65,26 @@ export default function NotificationBell({ placement = 'bottom' }) {
     switch (type) {
       case 'deadline_alert':
         return (
-          <div className="w-7 h-7 rounded-full bg-red-50 flex items-center justify-center shrink-0">
+          <div className="w-7 h-7 rounded-full bg-red-50 dark:bg-red-950/40 flex items-center justify-center shrink-0">
             <AlertCircle className="w-4 h-4 text-red-500" />
           </div>
         );
       case 'task_assigned':
         return (
-          <div className="w-7 h-7 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
+          <div className="w-7 h-7 rounded-full bg-blue-50 dark:bg-blue-950/40 flex items-center justify-center shrink-0">
             <Users className="w-4 h-4 text-blue-500" />
           </div>
         );
       case 'daily_summary':
         return (
-          <div className="w-7 h-7 rounded-full bg-emerald-50 flex items-center justify-center shrink-0">
+          <div className="w-7 h-7 rounded-full bg-emerald-50 dark:bg-emerald-950/40 flex items-center justify-center shrink-0">
             <Mail className="w-4 h-4 text-emerald-500" />
           </div>
         );
       case 'general':
       default:
         return (
-          <div className="w-7 h-7 rounded-full bg-gray-50 flex items-center justify-center shrink-0">
+          <div className="w-7 h-7 rounded-full bg-gray-50 dark:bg-bg-hover flex items-center justify-center shrink-0">
             <Bell className="w-4 h-4 text-gray-400" />
           </div>
         );
@@ -104,8 +104,8 @@ export default function NotificationBell({ placement = 'bottom' }) {
 
   const dropdownPositionStyle = 
     placement === 'right' 
-      ? 'absolute left-14 bottom-[-100px] md:bottom-[-200px] w-80 bg-white border border-border-default rounded-xl shadow-dropdown z-50'
-      : 'absolute right-0 mt-2 w-80 bg-white border border-border-default rounded-xl shadow-dropdown z-50';
+      ? 'absolute left-14 bottom-[-100px] md:bottom-[-200px] w-80 bg-white dark:bg-card border border-border-default rounded-xl shadow-xl z-50'
+      : 'absolute right-0 mt-2 w-80 bg-white dark:bg-card border border-border-default rounded-xl shadow-xl z-50';
 
   return (
     <div className="relative flex items-center justify-center" ref={dropdownRef}>

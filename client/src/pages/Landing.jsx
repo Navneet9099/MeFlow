@@ -169,8 +169,8 @@ export default function Landing() {
           {...ANTIGRAVITY_CONFIG}
           className="absolute inset-0 w-full h-full"
         />
-        <div className="absolute inset-0 flex items-end pointer-events-none p-16 z-10">
-          <p className="text-white/85 text-lg font-light leading-relaxed max-w-md select-none">
+        <div className="absolute inset-0 flex items-center justify-center text-center pointer-events-none p-12 z-10">
+          <p className="text-white/90 text-xl md:text-2xl font-light leading-relaxed max-w-lg select-none drop-shadow-md">
             "An AI agent that doesn't just remind you —
             <br />it actively intervenes before you fail."
           </p>

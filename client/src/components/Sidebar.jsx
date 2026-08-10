@@ -139,8 +139,8 @@ export default function Sidebar({ isOpen, onClose }) {
       </div>
 
       {/* Inline Search */}
-      <div className="px-1 mb-2.5">
-        <div className="flex items-center gap-2 bg-white dark:bg-card border border-border-default hover:border-brand/40 focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/15 rounded-lg px-2.5 py-1.5 transition">
+      <div className="px-1 mb-3">
+        <div className="flex items-center gap-2 bg-surface-secondary dark:bg-surface-card border border-border-subtle hover:border-brand/40 focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/15 rounded-xl px-3 py-2 transition">
           <Search size={14} className="text-text-muted shrink-0" />
           <input 
             id="sidebar-search"
@@ -149,7 +149,7 @@ export default function Sidebar({ isOpen, onClose }) {
             value={searchVal}
             onChange={(e) => setSearchVal(e.target.value)}
             onKeyDown={handleSearchKeyDown}
-            className="bg-transparent text-xs font-semibold outline-none flex-1 text-text-primary placeholder:text-text-muted"
+            className="bg-transparent text-xs font-medium outline-none flex-1 text-text-primary placeholder:text-text-muted"
           />
         </div>
       </div>
@@ -158,9 +158,9 @@ export default function Sidebar({ isOpen, onClose }) {
       <div className="px-1 mb-4">
         <button 
           onClick={handleQuickAddTask}
-          className="w-full flex items-center justify-center gap-2 bg-[#1f1f1f] dark:bg-white text-white dark:text-[#1f1f1f] hover:opacity-90 rounded-full px-3 py-1.5 text-xs font-semibold shadow-sm transition duration-150"
+          className="w-full flex items-center justify-center gap-2 bg-brand hover:bg-brand-hover text-white rounded-xl px-3.5 py-2 text-xs font-bold shadow-sm transition duration-150 active:scale-[0.98]"
         >
-          <Plus size={14} className="stroke-[3]" />
+          <Plus size={15} className="stroke-[3]" />
           <span>Quick Add Task</span>
         </button>
       </div>
@@ -184,7 +184,7 @@ export default function Sidebar({ isOpen, onClose }) {
           />
         </div>
 
-        <div className="h-px bg-border-light mx-1" />
+        <div className="h-px bg-border-subtle mx-1" />
 
         {/* Smart Filter Lists */}
         <div className="space-y-0.5">
@@ -218,12 +218,12 @@ export default function Sidebar({ isOpen, onClose }) {
           />
         </div>
 
-        <div className="h-px bg-border-light mx-1" />
+        <div className="h-px bg-border-subtle mx-1" />
 
         {/* Priority Lists */}
         <div className="space-y-1">
           <div className="px-2 flex items-center justify-between">
-            <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider">
+            <span className="text-[10px] font-extrabold text-text-muted uppercase tracking-wider">
               Priority Lists
             </span>
           </div>
@@ -252,12 +252,12 @@ export default function Sidebar({ isOpen, onClose }) {
           </div>
         </div>
 
-        <div className="h-px bg-border-light mx-1" />
+        <div className="h-px bg-border-subtle mx-1" />
 
         {/* Workspaces (Organizations) */}
         <div className="space-y-1">
           <div className="px-2 flex items-center justify-between">
-            <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider">
+            <span className="text-[10px] font-extrabold text-text-muted uppercase tracking-wider">
               Workspaces
             </span>
             <button 
@@ -270,7 +270,7 @@ export default function Sidebar({ isOpen, onClose }) {
           </div>
           <div className="space-y-0.5">
             {orgs.map((org, index) => {
-              const dots = ["#DC2626", "#D97706", "#059669", "#111111", "#6B6B6B", "#A3A3A3"];
+              const dots = ["#DC2626", "#D97706", "#059669", "#4F46E5", "#6B7280", "#8B5CF6"];
               const dotColor = dots[index % dots.length];
               return (
                 <SidebarItem 
@@ -289,23 +289,23 @@ export default function Sidebar({ isOpen, onClose }) {
         {/* Workspace Members Section */}
         {membersList.length > 0 && (
           <>
-            <div className="h-px bg-border-light mx-1" />
+            <div className="h-px bg-border-subtle mx-1" />
             <div className="space-y-1.5">
               <div className="px-2">
-                <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider">
+                <span className="text-[10px] font-extrabold text-text-muted uppercase tracking-wider">
                   Members
                 </span>
               </div>
-              <div className="space-y-2 max-h-36 overflow-y-auto px-1 mt-1">
+              <div className="space-y-1.5 max-h-36 overflow-y-auto px-1 mt-1">
                 {membersList.map((m) => {
                   const memberUser = m.userId;
                   if (!memberUser) return null;
                   return (
-                    <div key={memberUser._id} className="flex items-center gap-2.5 px-2 py-1 hover:bg-gray-50 dark:hover:bg-bg-hover/20 rounded-lg transition-colors">
+                    <div key={memberUser._id} className="flex items-center gap-2.5 px-2.5 py-1.5 hover:bg-surface-hover rounded-xl transition-colors">
                       <img
                         src={memberUser.photoURL || 'https://lh3.googleusercontent.com/a/default-user'}
                         alt={memberUser.name}
-                        className="w-6 h-6 rounded-full border border-border-default object-cover shrink-0"
+                        className="w-6 h-6 rounded-full border border-border-subtle object-cover shrink-0"
                       />
                       <div className="min-w-0 flex-1">
                         <p className="text-xs font-semibold text-text-primary truncate leading-tight">{memberUser.name}</p>
@@ -322,12 +322,12 @@ export default function Sidebar({ isOpen, onClose }) {
       </div>
 
       {/* Account Profile Footer */}
-      <div className="mt-auto pt-3 border-t border-border-light relative" ref={userDropdownRef}>
+      <div className="mt-auto pt-3 border-t border-border-subtle relative" ref={userDropdownRef}>
 
         {/* Powered by Gemini badge */}
         <div className="px-2 pb-2.5 flex items-center gap-1.5">
           <svg viewBox="0 0 24 24" className="w-3 h-3 shrink-0" fill="none">
-            <path d="M12 2L9.5 9.5L2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5L12 2z" fill="#4285F4"/>
+            <path d="M12 2L9.5 9.5L2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5L12 2z" fill="#4F46E5"/>
           </svg>
           <span className="text-[9px] text-text-muted font-semibold tracking-wide">Powered by Gemini 1.5 Flash</span>
         </div>
@@ -337,12 +337,12 @@ export default function Sidebar({ isOpen, onClose }) {
             <div className="relative flex-1 min-w-0">
               <button
                 onClick={() => setShowUserDropdown(!showUserDropdown)}
-                className="flex items-center gap-2 text-left w-full hover:bg-card-hover p-1.5 rounded-xl transition focus:outline-none min-w-0"
+                className="flex items-center gap-2.5 text-left w-full hover:bg-surface-hover p-1.5 rounded-xl transition focus:outline-none min-w-0"
               >
                 <img
                   src={user.photoURL || 'https://lh3.googleusercontent.com/a/default-user'}
                   alt={user.name}
-                  className="w-8 h-8 rounded-full border border-border-default object-cover shrink-0"
+                  className="w-8 h-8 rounded-full border border-border-subtle object-cover shrink-0"
                 />
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-bold text-text-primary truncate leading-tight">{user.name}</p>
@@ -351,21 +351,16 @@ export default function Sidebar({ isOpen, onClose }) {
               </button>
 
               {showUserDropdown && (
-                <div className="absolute bottom-12 left-0 w-48 bg-white dark:bg-card border border-border-default rounded-xl shadow-dropdown p-3 z-50 flex flex-col space-y-1.5 animate-in fade-in slide-in-from-bottom-2 duration-150">
-                  <div className="px-2 py-1.5">
-                    <p className="text-xs font-bold text-text-primary truncate">{user.name}</p>
-                    <p className="text-[10px] text-text-muted truncate">{user.email}</p>
-                  </div>
-                  <div className="border-t border-border-light"></div>
+                <div className="absolute bottom-full mb-2 left-0 w-48 bg-white dark:bg-card border border-border-default rounded-2xl shadow-dropdown p-1.5 z-50 flex flex-col space-y-1 animate-in fade-in slide-in-from-bottom-2 duration-150">
                   <button
                     onClick={() => { setShowUserDropdown(false); navigate('/profile'); }}
-                    className="w-full text-left text-[11px] font-semibold text-text-secondary hover:bg-card-hover px-2 py-1.5 rounded-lg transition"
+                    className="w-full text-left text-[11px] font-semibold text-text-secondary hover:bg-surface-hover hover:text-text-primary px-3 py-1.5 rounded-xl transition"
                   >
                     View Profile
                   </button>
                   <button
                     onClick={() => { setShowUserDropdown(false); navigate('/org'); }}
-                    className="w-full text-left text-[11px] font-semibold text-text-secondary hover:bg-card-hover px-2 py-1.5 rounded-lg transition"
+                    className="w-full text-left text-[11px] font-semibold text-text-secondary hover:bg-surface-hover hover:text-text-primary px-3 py-1.5 rounded-xl transition"
                   >
                     Settings
                   </button>
@@ -376,15 +371,15 @@ export default function Sidebar({ isOpen, onClose }) {
                       e.stopPropagation();
                       toggleTheme();
                     }}
-                    className="w-full text-left text-[11px] font-semibold text-text-secondary hover:bg-card-hover px-2 py-1.5 rounded-lg transition flex items-center justify-between"
+                    className="w-full text-left text-[11px] font-semibold text-text-secondary hover:bg-surface-hover hover:text-text-primary px-3 py-1.5 rounded-xl transition flex items-center justify-between"
                   >
                     <span>Dark Mode</span>
                     <span className="text-xs">{darkMode ? '🌙' : '☀️'}</span>
                   </button>
-                  <div className="border-t border-border-light"></div>
+                  <div className="border-t border-border-subtle my-0.5"></div>
                   <button
                     onClick={() => { setShowUserDropdown(false); logout(); }}
-                    className="w-full text-left text-[11px] font-semibold text-red-600 hover:bg-red-50 dark:hover:bg-red-950/20 px-2 py-1.5 rounded-lg transition"
+                    className="w-full text-left text-[11px] font-semibold text-red-600 hover:bg-red-50 dark:hover:bg-red-950/20 px-3 py-1.5 rounded-xl transition"
                   >
                     Sign Out
                   </button>

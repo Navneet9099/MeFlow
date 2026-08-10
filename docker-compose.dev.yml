@@ -1,0 +1,51 @@
+
+# Development override — hot-reloading for both server and client.
+#
+# Usage:
+#   docker compose -f docker-compose.dev.yml up
+#
+# The server uses nodemon to watch for file changes.
+# The Vite dev server provides HMR for the React client.
+# The client proxies all /api requests to the server container.
+
+services:
+
+  # ── Backend (Express + nodemon) ──────────────────────────────────────────
+  server:
+    image: node:20-alpine
+    container_name: flowmate_server_dev
+    working_dir: /app/server
+    command: sh -c "npm install && npx nodemon index.js"
+    volumes:
+      - ./server:/app/server
+    env_file:
+      - server/.env
+    environment:
+      - NODE_ENV=development
+      - PORT=8080
+      - CLIENT_URL=http://localhost:5173
+    ports:
+      - "8080:8080"
+    networks:
+      - flowmate_dev
+
+  # ── Frontend (Vite HMR) ──────────────────────────────────────────────────
+  client:
+    image: node:20-alpine
+    container_name: flowmate_client_dev
+    working_dir: /app/client
+    command: sh -c "npm install && npx vite --host"
+    volumes:
+      - ./client:/app/client
+    environment:
+      - VITE_API_URL=http://localhost:8080
+    ports:
+      - "5173:5173"
+    depends_on:
+      - server
+    networks:
+      - flowmate_dev
+
+networks:
+  flowmate_dev:
+    driver: bridge

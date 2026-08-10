@@ -1,89 +1,127 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* Base - BizLink CRM palette */
-  --bg-app: #f4f4f4;        /* paper background */
-  --bg-secondary: #f4f4f4;
-  --bg-sidebar: #ffffff;    /* pure white sidebar with thin border */
-  --bg-card: #ffffff;       /* white data cards */
-  --bg-cream: #f6f7ed;      /* hero stats cream background */
-  --bg-hover: #f9f9f9;
-  --bg-selected: #e5e5e5;
+  /* Stitch Design System - Surface Tokens */
+  --surface-primary: #F8F9FC;
+  --surface-secondary: #F1F3F9;
+  --surface-sidebar: #FFFFFF;
+  --surface-card: #FFFFFF;
+  --surface-hover: #F1F5F9;
+  --surface-selected: #E2E8F0;
+
+  --bg-app: var(--surface-primary);
+  --bg-secondary: var(--surface-secondary);
+  --bg-sidebar: var(--surface-sidebar);
+  --bg-card: var(--surface-card);
+  --bg-cream: #F6F7ED;
+  --bg-hover: var(--surface-hover);
+  --bg-selected: var(--surface-selected);
+  --bg-main: var(--surface-card);
 
   /* Borders */
-  --border-default: #e5e5e5;
-  --border-light: #f0f0f0;
+  --border-subtle: #E2E8F0;
+  --border-default: #E2E8F0;
+  --border-light: #F1F5F9;
 
-  /* Text */
-  --text-primary: #1f1f1f;    /* ink text */
-  --text-secondary: #6b7280;  /* text-gray-500 */
-  --text-muted: #9ca3af;      /* text-gray-400 */
-  --text-white: #ffffff;
+  /* Text Tokens */
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+  --text-white: #FFFFFF;
 
-  /* Primary Button / Highlight Fills */
-  --accent: #1f1f1f;          /* ink primary buttons */
-  --accent-hover: #0a0a0a;
-  --accent-light: #f6f7ed;    /* cream highlight background */
+  /* Accent Tokens */
+  --accent-primary: #4F46E5;
+  --accent-hover: #4338CA;
+  --accent-light: #EEF2FF;
+  
+  --accent: var(--accent-primary);
+  --accent-hover: var(--accent-hover);
+  --accent-light: var(--accent-light);
 
-  /* Priority status badges */
-  --priority-high: #ef4444;
-  --priority-medium: #f59e0b;
-  --priority-low: #10b981;
+  /* Status Tokens */
+  --status-high: #EF4444;
+  --status-medium: #F59E0B;
+  --status-low: #10B981;
+  --priority-high: var(--status-high);
+  --priority-medium: var(--status-medium);
+  --priority-low: var(--status-low);
 
-  --status-done: #e6f4ea;
-  --status-done-text: #137333;
-  --status-review: #ebf8ff;
-  --status-review-text: #2b6cb0;
-  --status-progress: #1f1f1f;
-  --status-todo: #6b7280;
+  --status-done: #ECFDF5;
+  --status-done-text: #059669;
+  --status-review: #E0F2FE;
+  --status-review-text: #0284C7;
+  --status-progress: #4F46E5;
+  --status-todo: #64748B;
 
-  /* Shadows */
-  --shadow-card: 0 1px 3px rgba(0,0,0,0.05);
-  --shadow-modal: 0 20px 60px rgba(0,0,0,0.12);
-  --shadow-dropdown: 0 4px 16px rgba(0,0,0,0.08);
-  --shadow-panel: -2px 0 12px rgba(0,0,0,0.03);
+  /* Shadows — Indigo-tinted elevation for light mode per Stitch spec */
+  --shadow-card: 0 2px 8px -2px rgba(79, 70, 229, 0.08), 0 1px 4px -1px rgba(0, 0, 0, 0.04);
+  --shadow-modal: 0 20px 50px -12px rgba(15, 23, 42, 0.25);
+  --shadow-dropdown: 0 10px 30px -5px rgba(79, 70, 229, 0.12), 0 4px 12px rgba(0, 0, 0, 0.05);
+  --shadow-panel: -2px 0 12px rgba(15, 23, 42, 0.05);
 }
 
 .dark {
-  /* Base - dark mode inverted BizLink CRM */
-  --bg-app: #262626;         /* dark paper background */
-  --bg-secondary: #262626;
-  --bg-sidebar: #1f1f1f;     /* dark white sidebar */
-  --bg-card: #1f1f1f;        /* dark white data cards */
-  --bg-cream: #2a2b22;       /* dark olive/cream stats background */
-  --bg-hover: #2d2d2d;
-  --bg-selected: #363636;
+  /* Stitch Design System - Dark Surface Tokens */
+  --surface-primary: #0B0C10;
+  --surface-secondary: #12131A;
+  --surface-sidebar: #12131A;
+  --surface-card: #1A1C24;
+  --surface-hover: #242736;
+  --surface-selected: #2D3142;
+
+  --bg-app: var(--surface-primary);
+  --bg-secondary: var(--surface-secondary);
+  --bg-sidebar: var(--surface-sidebar);
+  --bg-card: var(--surface-card);
+  --bg-cream: #2A2B22;
+  --bg-hover: var(--surface-hover);
+  --bg-selected: var(--surface-selected);
+  --bg-main: var(--surface-card);
 
   /* Borders */
-  --border-default: #363636;
-  --border-light: #2d2d2d;
+  --border-subtle: #262938;
+  --border-default: #262938;
+  --border-light: #1F2230;
 
-  /* Text */
-  --text-primary: #f6f7ed;    /* cream text */
-  --text-secondary: #9ca3af;  /* gray-400 */
-  --text-muted: #6b7280;      /* gray-500 */
-  --text-white: #ffffff;
+  /* Text Tokens */
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --text-white: #FFFFFF;
 
-  /* Primary Button / Highlight Fills */
-  --accent: #ffffff;
-  --accent-hover: #f6f7ed;
-  --accent-light: #2a2b22;
+  /* Accent Tokens */
+  --accent-primary: #6366F1;
+  --accent-hover: #818CF8;
+  --accent-light: #1E1B4B;
 
-  /* Priorities */
-  --priority-high: #ef4444;
-  --priority-medium: #f59e0b;
-  --priority-low: #10b981;
+  --accent: var(--accent-primary);
+  --accent-hover: var(--accent-hover);
+  --accent-light: var(--accent-light);
 
-  --status-done: #1c3322;
-  --status-done-text: #10b981;
-  --status-review: #1e2d3b;
-  --status-review-text: #63b3ed;
-  --status-progress: #ffffff;
-  --status-todo: #9ca3af;
+  /* Status Tokens */
+  --status-high: #EF4444;
+  --status-medium: #F59E0B;
+  --status-low: #10B981;
+  --priority-high: var(--status-high);
+  --priority-medium: var(--status-medium);
+  --priority-low: var(--status-low);
+
+  --status-done: #064E3B;
+  --status-done-text: #34D399;
+  --status-review: #075985;
+  --status-review-text: #38BDF8;
+  --status-progress: #6366F1;
+  --status-todo: #94A3B8;
+
+  /* Shadows — Soft violet-tinted glow for dark mode per Stitch spec */
+  --shadow-card: 0 4px 20px -2px rgba(139, 92, 246, 0.12), 0 2px 6px rgba(0, 0, 0, 0.4);
+  --shadow-modal: 0 24px 60px -12px rgba(0, 0, 0, 0.7);
+  --shadow-dropdown: 0 12px 36px -6px rgba(139, 92, 246, 0.18), 0 6px 16px rgba(0, 0, 0, 0.5);
+  --shadow-panel: -2px 0 16px rgba(0, 0, 0, 0.4);
 }
 
 @keyframes slideIn {
@@ -97,10 +135,15 @@
 
 @layer base {
   body {
-    @apply bg-app text-text-primary font-sans antialiased overflow-x-hidden;
+    @apply bg-app text-text-primary antialiased overflow-x-hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: var(--bg-app);
     color: var(--text-primary);
     margin: 0;
+  }
+  h1, h2, h3, .font-heading {
+    font-family: 'Manrope', 'Inter', sans-serif;
+    font-weight: 700;
   }
 }
 

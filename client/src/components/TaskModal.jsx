@@ -148,7 +148,7 @@ export default function TaskModal({ isOpen, onClose, onSave, task = null, orgs =
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-[4px]">
         <div 
-          className="w-full max-w-[520px] bg-white rounded-2xl shadow-modal relative overflow-hidden flex flex-col max-h-[90vh] p-7"
+          className="w-full max-w-[520px] bg-white dark:bg-card border border-border-default rounded-2xl shadow-modal relative overflow-hidden flex flex-col max-h-[90vh] p-7"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-center justify-between pb-4 border-b border-border-light">
@@ -206,7 +206,7 @@ export default function TaskModal({ isOpen, onClose, onSave, task = null, orgs =
                           setSubtasks(updated);
                         }}
                         onBlur={() => setEditingIndex(null)}
-                        className="text-xs font-semibold border border-brand/50 bg-white rounded px-2 py-1 outline-none w-full"
+                        className="text-xs font-semibold border border-brand/50 bg-white dark:bg-bg-hover text-text-primary rounded px-2 py-1 outline-none w-full"
                       />
                     ) : (
                       <span 
@@ -231,12 +231,12 @@ export default function TaskModal({ isOpen, onClose, onSave, task = null, orgs =
                           setSubtasks(updated);
                         }}
                         onBlur={() => setEditingIndex(null)}
-                        className="text-[10px] font-mono border border-brand/50 bg-white rounded px-1.5 py-0.5 outline-none w-16 text-center"
+                        className="text-[10px] font-mono border border-brand/50 bg-white dark:bg-bg-hover text-text-primary rounded px-1.5 py-0.5 outline-none w-16 text-center"
                       />
                     ) : (
                       <span 
                         onClick={() => { setEditingIndex(idx); setEditingField('time'); }}
-                        className="font-mono text-[9px] text-text-secondary bg-white px-2 py-0.5 rounded border border-border-default hover:border-brand/40 cursor-pointer"
+                        className="font-mono text-[9px] text-text-secondary bg-white dark:bg-bg-hover px-2 py-0.5 rounded border border-border-default hover:border-brand/40 cursor-pointer"
                         title="Click to edit time estimate"
                       >
                         {sub.timeEstimate}
@@ -261,14 +261,14 @@ export default function TaskModal({ isOpen, onClose, onSave, task = null, orgs =
                 placeholder="Add subtask title..."
                 value={newSubtaskTitle}
                 onChange={(e) => setNewSubtaskTitle(e.target.value)}
-                className="flex-grow text-xs bg-white border border-border-default rounded-lg px-3 py-2 focus:border-brand focus:ring-2 focus:ring-brand/10 outline-none transition"
+                className="flex-grow text-xs bg-white dark:bg-bg-hover border border-border-default text-text-primary rounded-lg px-3 py-2 focus:border-brand focus:ring-2 focus:ring-brand/10 outline-none transition"
               />
               <input 
                 type="text"
                 placeholder="e.g. 1 hour"
                 value={newSubtaskTime}
                 onChange={(e) => setNewSubtaskTime(e.target.value)}
-                className="w-24 text-xs bg-white border border-border-default rounded-lg px-3 py-2 focus:border-brand focus:ring-2 focus:ring-brand/10 outline-none transition text-center"
+                className="w-24 text-xs bg-white dark:bg-bg-hover border border-border-default text-text-primary rounded-lg px-3 py-2 focus:border-brand focus:ring-2 focus:ring-brand/10 outline-none transition text-center"
               />
               <button 
                 type="button"
@@ -306,7 +306,7 @@ export default function TaskModal({ isOpen, onClose, onSave, task = null, orgs =
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-[4px]">
       <div 
-        className="w-full max-w-[520px] bg-white rounded-2xl shadow-modal relative overflow-hidden flex flex-col max-h-[90vh] p-7"
+        className="w-full max-w-[520px] bg-white dark:bg-card border border-border-default rounded-2xl shadow-modal relative overflow-hidden flex flex-col max-h-[90vh] p-7"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between pb-4 border-b border-border-light">
@@ -323,26 +323,26 @@ export default function TaskModal({ isOpen, onClose, onSave, task = null, orgs =
 
         <form onSubmit={handleSubmit} className="py-5 overflow-y-auto space-y-4 flex-grow pr-1">
           <div>
-            <label className="block text-[13px] font-semibold text-[#374151] mb-1.5">Task Title *</label>
+            <label className="block text-[13px] font-semibold text-text-secondary mb-1.5">Task Title *</label>
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g., Code API endpoints"
-              className="w-full bg-white border border-border-default focus:border-brand focus:ring-4 focus:ring-brand/10 outline-none text-text-primary rounded-lg px-3.5 py-2.5 transition text-sm"
+              className="w-full bg-white dark:bg-bg-hover border border-border-default focus:border-brand focus:ring-4 focus:ring-brand/10 outline-none text-text-primary rounded-lg px-3.5 py-2.5 transition text-sm"
               disabled={submitting}
               required
             />
           </div>
 
           <div>
-            <label className="block text-[13px] font-semibold text-[#374151] mb-1.5">Description</label>
+            <label className="block text-[13px] font-semibold text-text-secondary mb-1.5">Description</label>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Add details..."
               rows={3}
-              className="w-full bg-white border border-border-default focus:border-brand focus:ring-4 focus:ring-brand/10 outline-none text-text-primary rounded-lg px-3.5 py-2.5 transition text-sm resize-none"
+              className="w-full bg-white dark:bg-bg-hover border border-border-default focus:border-brand focus:ring-4 focus:ring-brand/10 outline-none text-text-primary rounded-lg px-3.5 py-2.5 transition text-sm resize-none"
               disabled={submitting}
             />
           </div>

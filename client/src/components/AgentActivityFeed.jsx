@@ -40,11 +40,11 @@ export default function AgentActivityFeed({ refreshTrigger }) {
 
   const getActionBg = (action) => {
     switch (action) {
-      case 'rescheduled': return 'bg-blue-50';
-      case 'priority_changed': return 'bg-amber-50';
-      case 'reassigned': return 'bg-purple-50';
-      case 'time_shifted': return 'bg-emerald-50';
-      default: return 'bg-brand-light';
+      case 'rescheduled': return 'bg-blue-50 dark:bg-blue-950/40';
+      case 'priority_changed': return 'bg-amber-50 dark:bg-amber-950/40';
+      case 'reassigned': return 'bg-purple-50 dark:bg-purple-950/40';
+      case 'time_shifted': return 'bg-emerald-50 dark:bg-emerald-950/40';
+      default: return 'bg-brand-light dark:bg-brand-light/20';
     }
   };
 
@@ -68,7 +68,7 @@ export default function AgentActivityFeed({ refreshTrigger }) {
 
   if (activities.length === 0) {
     return (
-      <div className="bg-white border border-border-default rounded-2xl p-6 shadow-card space-y-4">
+      <div className="bg-white dark:bg-card border border-border-default rounded-2xl p-6 shadow-card space-y-4">
         <div className="flex items-center space-x-2.5">
           <Bot className="w-5 h-5 text-brand" />
           <div>
@@ -81,9 +81,9 @@ export default function AgentActivityFeed({ refreshTrigger }) {
   }
 
   return (
-    <div className="bg-white border border-border-default rounded-2xl p-6 shadow-card space-y-4">
+    <div className="bg-white dark:bg-card border border-border-default rounded-2xl p-6 shadow-card space-y-4">
       <div className="flex items-center space-x-2.5">
-        <div className="w-9 h-9 bg-brand-light text-brand flex items-center justify-center rounded-lg">
+        <div className="w-9 h-9 bg-brand-light dark:bg-brand-light/20 text-brand flex items-center justify-center rounded-lg">
           <Bot className="w-5 h-5" />
         </div>
         <div>

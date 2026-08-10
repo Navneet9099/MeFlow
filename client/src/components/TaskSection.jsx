@@ -15,7 +15,7 @@ export default function TaskSection({ title, count, tasks, onToggle, onTaskClick
       </div>
 
       {/* List Container */}
-      <div className="bg-white rounded-xl border border-border-light overflow-hidden mt-1.5 shadow-card">
+      <div className="bg-white dark:bg-card rounded-xl border border-border-default overflow-hidden mt-1.5 shadow-card">
         {tasks.length > 0 ? (
           tasks.map(task => (
             <TaskRow 
@@ -26,15 +26,15 @@ export default function TaskSection({ title, count, tasks, onToggle, onTaskClick
             />
           ))
         ) : (
-          <div className="text-center text-text-muted/60 text-xs py-5 font-medium">
+          <div className="text-center text-text-secondary text-xs py-6 px-4 font-medium border-b border-border-light/60">
             No tasks in this section
           </div>
         )}
         
         {/* Inline Add Task Row */}
         {showAddInput ? (
-          <div className="flex items-center gap-3 px-4 py-2.5 bg-card-hover/20">
-            <div className="w-4.5 h-4.5 rounded-full border-2 border-border-default flex-shrink-0 bg-white" />
+          <div className="flex items-center gap-3 px-4 py-3 bg-card-hover/20">
+            <div className="w-4 h-4 rounded-full border-2 border-border-default flex-shrink-0 bg-white dark:bg-bg-hover" />
             <input
               autoFocus
               value={newTaskTitle}
@@ -57,15 +57,15 @@ export default function TaskSection({ title, count, tasks, onToggle, onTaskClick
                 }
               }}
               placeholder="What needs to be done? Press Enter"
-              className="flex-1 text-sm outline-none text-text-primary bg-transparent placeholder:text-text-muted"
+              className="flex-1 text-xs outline-none text-text-primary bg-transparent placeholder:text-text-muted"
             />
           </div>
         ) : (
           <button
             onClick={() => setShowAddInput(true)}
-            className="w-full flex items-center gap-3 px-4 py-2.5 text-xs font-semibold
-              text-text-muted hover:text-brand hover:bg-card-hover/50
-              transition-colors duration-150 text-left border-t border-border-light first:border-t-0"
+            className="w-full flex items-center gap-3 px-4 py-3 text-xs font-semibold
+              text-text-muted hover:text-text-primary hover:bg-card-hover/50
+              transition-colors duration-150 text-left"
           >
             <Plus size={14} className="stroke-[3]" />
             <span>Add task</span>

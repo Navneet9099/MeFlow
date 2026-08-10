@@ -1,11 +1,26 @@
+# Dependencies
 node_modules
-client/node_modules
+**/node_modules
+
+# Build artifacts (produced inside Docker, not needed from host)
 client/dist
-server/node_modules
+
+# Environment files — never bake secrets into the image
 .env
+**/.env
 client/.env
 server/.env
+
+# Git & editor
 .git
 .gitignore
 .dockerignore
-README.md
+**/.gitignore
+
+# Docs & scripts
+*.md
+deploy.ps1
+
+# OS artefacts
+.DS_Store
+Thumbs.db

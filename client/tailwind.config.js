@@ -14,12 +14,22 @@ export default {
         paper: '#f4f4f4',
         white: '#ffffff',
 
+        // Dynamic surface tokens
+        'surface-primary': 'var(--surface-primary)',
+        'surface-secondary': 'var(--surface-secondary)',
+        'surface-sidebar': 'var(--surface-sidebar)',
+        'surface-card': 'var(--surface-card)',
+        'surface-hover': 'var(--surface-hover)',
+        'border-subtle': 'var(--border-subtle)',
+        'accent-primary': 'var(--accent-primary)',
+
         // Dynamic theme mappings
         app: 'var(--bg-app)',
         main: 'var(--bg-card)',
         sidebar: 'var(--bg-sidebar)',
         card: 'var(--bg-card)',
         'card-hover': 'var(--bg-hover)',
+        'bg-hover': 'var(--bg-hover)',
         'right-panel': 'var(--bg-card)',
         
         // Borders
@@ -56,7 +66,8 @@ export default {
         'status-done-text': 'var(--status-done-text)',
       },
       fontFamily: {
-        sans: ['"General Sans"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        heading: ['Manrope', 'Inter', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
       boxShadow: {

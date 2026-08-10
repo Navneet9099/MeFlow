@@ -210,7 +210,7 @@ export default function Calendar() {
         <div className="flex-grow min-w-0 pr-4 space-y-6">
           
           {/* Top Actions Row */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-border-default p-4 rounded-xl shadow-card">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-card border border-border-default p-4 rounded-xl shadow-card">
             <div>
               <h3 className="font-bold text-xs text-text-primary uppercase tracking-wider">FlowMate AI Workload Scheduler</h3>
               <p className="text-xs text-text-secondary mt-0.5 leading-normal max-w-lg">

@@ -49,8 +49,8 @@ export default function OrgJoin() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F5F7] flex items-center justify-center p-6 font-sans">
-      <div className="w-full max-w-md bg-white border border-border-default rounded-2xl p-8 shadow-modal text-center space-y-6">
+    <div className="min-h-screen bg-app text-text-primary flex items-center justify-center p-6 font-sans">
+      <div className="w-full max-w-md bg-white dark:bg-card border border-border-default rounded-2xl p-8 shadow-modal text-center space-y-6">
         
         {/* Monogram branding */}
         <div className="flex items-center justify-center">

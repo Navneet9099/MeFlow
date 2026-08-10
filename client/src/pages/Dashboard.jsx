@@ -168,8 +168,10 @@ export default function Dashboard() {
           <>
             {/* Visual Header Accent with Antigravity */}
             <div className="relative h-20 bg-ink dark:bg-card border border-border-default rounded-2xl overflow-hidden mb-6">
-              <Antigravity {...ANTIGRAVITY_CONFIG} fieldStrength={3} className="absolute inset-0 w-full h-full opacity-60" />
-              <div className="absolute inset-0 flex items-center px-6">
+              <div className="absolute inset-0 pointer-events-none opacity-50 [mask-image:linear-gradient(to_right,transparent,black_25%,black_80%,transparent)]">
+                <Antigravity {...ANTIGRAVITY_CONFIG} fieldStrength={3} className="w-full h-full" />
+              </div>
+              <div className="absolute inset-0 flex items-center px-6 z-10">
                 <div>
                   <p className="text-white/60 dark:text-text-secondary text-[10px] font-bold uppercase tracking-wider">Active Workspace</p>
                   <p className="text-white font-semibold mt-0.5">
@@ -335,7 +337,7 @@ export default function Dashboard() {
                   {orgDetails.map((org) => (
                     <div 
                       key={org.id}
-                      className="p-3.5 bg-gray-50 dark:bg-bg-hover/30 rounded-xl border border-border-default flex items-center justify-between hover:bg-white dark:hover:bg-card hover:border-gray-900/10 transition"
+                      className="p-3.5 bg-gray-50 dark:bg-bg-hover/60 rounded-xl border border-border-default flex items-center justify-between hover:bg-gray-100 dark:hover:bg-bg-hover transition"
                     >
                       <div>
                         <h4 className="text-xs font-bold text-text-primary uppercase tracking-wide">{org.name}</h4>

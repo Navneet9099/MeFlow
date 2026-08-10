@@ -623,7 +623,7 @@ export default function Organization() {
       {/* CREATE WORKSPACE MODAL */}
       {isCreateOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-[2px]">
-          <div className="w-full max-w-md bg-white border border-border-default rounded-2xl shadow-modal p-6 relative">
+          <div className="w-full max-w-md bg-white dark:bg-card border border-border-default rounded-2xl shadow-modal p-6 relative">
             <h3 className="text-base font-bold text-text-primary uppercase tracking-wide">Create Workspace</h3>
             <p className="text-xs text-text-secondary mt-1">Establish a new team dashboard workspace.</p>
             
@@ -635,7 +635,7 @@ export default function Organization() {
                   placeholder="e.g., Coding Ninjas Workspace Alpha"
                   value={newOrgName}
                   onChange={(e) => setNewOrgName(e.target.value)}
-                  className="w-full bg-white border border-border-default focus:border-brand focus:ring-2 focus:ring-brand/10 outline-none text-text-primary rounded-lg px-3.5 py-2 text-sm transition"
+                  className="w-full bg-white dark:bg-bg-hover border border-border-default focus:border-brand focus:ring-2 focus:ring-brand/10 outline-none text-text-primary rounded-lg px-3.5 py-2 text-sm transition"
                   required
                 />
               </div>
@@ -647,7 +647,7 @@ export default function Organization() {
                   value={newOrgDesc}
                   onChange={(e) => setNewOrgDesc(e.target.value)}
                   rows={3}
-                  className="w-full bg-white border border-border-default focus:border-brand focus:ring-2 focus:ring-brand/10 outline-none text-text-primary rounded-lg px-3.5 py-2 text-sm transition resize-none"
+                  className="w-full bg-white dark:bg-bg-hover border border-border-default focus:border-brand focus:ring-2 focus:ring-brand/10 outline-none text-text-primary rounded-lg px-3.5 py-2 text-sm transition resize-none"
                 />
               </div>
 
@@ -674,7 +674,7 @@ export default function Organization() {
       {/* INVITE MEMBER MODAL */}
       {isInviteOpen && selectedOrg && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-[2px]">
-          <div className="w-full max-w-md bg-white border border-border-default rounded-2xl shadow-modal p-6 relative">
+          <div className="w-full max-w-md bg-white dark:bg-card border border-border-default rounded-2xl shadow-modal p-6 relative">
             <h3 className="text-base font-bold text-text-primary uppercase tracking-wide">Invite Workspace Member</h3>
             <p className="text-xs text-text-secondary mt-1">Send a nodemailer invitation token link to join this workspace.</p>
             
@@ -686,7 +686,7 @@ export default function Organization() {
                   placeholder="name@email.com"
                   value={inviteEmail}
                   onChange={(e) => setInviteEmail(e.target.value)}
-                  className="w-full bg-white border border-border-default focus:border-brand focus:ring-2 focus:ring-brand/10 outline-none text-text-primary rounded-lg px-3.5 py-2 text-sm transition"
+                  className="w-full bg-white dark:bg-bg-hover border border-border-default focus:border-brand focus:ring-2 focus:ring-brand/10 outline-none text-text-primary rounded-lg px-3.5 py-2 text-sm transition"
                   required
                   disabled={inviting}
                 />

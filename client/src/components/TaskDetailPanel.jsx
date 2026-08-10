@@ -84,7 +84,7 @@ export default function TaskDetailPanel({ task, onClose, onUpdate, onDelete }) {
   };
 
   return (
-    <div className="fixed right-0 top-0 bottom-0 w-[380px] bg-white border-l border-border-default shadow-panel z-40 flex flex-col animate-slide-in">
+    <div className="fixed right-0 top-0 bottom-0 w-[380px] bg-white dark:bg-card border-l border-border-default shadow-panel z-40 flex flex-col animate-slide-in">
       
       {/* Drawer Header */}
       <div className="flex items-center justify-between px-5 py-4 border-b border-border-light bg-card-hover/20">
